@@ -16,7 +16,7 @@ import os
 # Ten candidate placards, one household object each. Every one is a
 # single sentence in the flat voice of a real museum label.
 CANDIDATES = [
-    "Toaster, 2026: a slotted box that browned bread beside heated "
+    "Toaster, 2026: a slotted box that lowered bread toward heated "
     "wires, and whose dial, numbered 1 to 6, was set to 3 on the day "
     "it was bought and never touched again.",
     "Television remote control, 2026: a hand-held slab of some fifty "
@@ -88,7 +88,8 @@ def main():
     line = pick_best()
     assert 1 <= len(line) <= 280, "entry must be 1-280 characters"
     assert line.strip(), "entry must not be only whitespace"
-    assert line.count(".") == 1 or line.endswith("."), "entry must be one sentence"
+    assert line.rstrip().endswith("."), "entry must end with a period"
+    assert ". " not in line.rstrip()[:-1], "entry must be a single sentence"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(line + "\n")
